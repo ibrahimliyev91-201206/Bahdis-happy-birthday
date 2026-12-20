@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061d2b">
+<title>Mahdis — Sənə kiçik bir kainat</title>
+<style>
+:root{--deep:#061d2b;--sea:#0c4650;--mint:#9cebd0;--ice:#b8e8ff;--glow:#7ee8d1;--white:#efffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 18%,#15505b 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#153d50 0,transparent 38%),linear-gradient(145deg,#041521,#082c38 55%,#071b2c);color:var(--white);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 16px}
+.panel{width:min(760px,100%);text-align:center;padding:clamp(28px,6vw,65px) clamp(20px,6vw,60px);border:1px solid #b8f8ee35;border-radius:28px;background:linear-gradient(145deg,#d9fff00d,#9ddfff09);box-shadow:0 25px 90px #0008,inset 0 1px #ffffff16;backdrop-filter:blur(13px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid #b8e8ff16;border-radius:21px;pointer-events:none}
+.eyebrow{font:11px/1.5 system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--mint);opacity:.9}
+.orbit{height:105px;display:grid;place-items:center;position:relative;margin:5px auto 15px}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #9cebd04d;border-radius:50%;width:85px;height:85px;transform:rotate(-25deg) scaleY(.45);animation:orbit 8s linear infinite}
+.orbit:after{width:115px;height:115px;border-color:#b8e8ff38;animation-direction:reverse;animation-duration:12s}
+@keyframes orbit{to{transform:rotate(335deg) scaleY(.45)}}
+.moon{font-size:46px;filter:drop-shadow(0 0 18px #a3f6e9a8);animation:moon 4s ease-in-out infinite}
+@keyframes moon{50%{transform:translateY(-7px);filter:drop-shadow(0 0 27px #a3f6e9)}}
+h1{font-size:clamp(40px,9vw,76px);font-weight:400;line-height:1.03;margin:10px 0 15px;letter-spacing:-2px;background:linear-gradient(110deg,#f1ffff,#a6e9df 45%,#b5dfff);color:transparent;background-clip:text}
+.sub{font:15px/1.9 system-ui,sans-serif;color:#d2e9ec;max-width:510px;margin:0 auto}
+.rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--mint),transparent);margin:27px auto}
+button{font:600 13px system-ui,sans-serif;letter-spacing:.5px;color:#052b34;background:linear-gradient(120deg,#a8f1d9,#a9e2f6);border:0;border-radius:30px;padding:15px 25px;cursor:pointer;box-shadow:0 7px 30px #75e9d42e;transition:.25s}
+button:hover{transform:translateY(-3px);box-shadow:0 10px 35px #75e9d45c}
+.letter{display:none;text-align:left;margin:28px auto 0;max-width:540px;padding:25px 25px 22px;border-radius:18px;background:#d5fff00c;border:1px solid #a9e8df35;font:15px/2 system-ui,sans-serif;color:#e5f7f5;animation:reveal .9s ease both}
+.letter.show{display:block}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.letter p{margin:0 0 15px}.letter p:last-of-type{margin-bottom:0}
+.sign{text-align:right;color:var(--mint);font-family:Georgia,serif;font-style:italic;margin-top:18px}
+.secret{margin-top:25px;font:12px system-ui,sans-serif;color:#a6c8cf;opacity:.8}
+.secret span{display:inline-block;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
+.bubble{position:fixed;z-index:0;bottom:-40px;pointer-events:none;animation:rise linear forwards;opacity:.55}
+@keyframes rise{to{transform:translateY(-115vh) translateX(35px);opacity:0}}
+.spark{position:fixed;z-index:0;width:3px;height:3px;border-radius:50%;background:#d8fff6;box-shadow:0 0 10px 2px #9cebd0;animation:blink 3s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.12;transform:scale(.6)}to{opacity:.95;transform:scale(1.5)}}
+footer{font:11px system-ui,sans-serif;color:#8fb5bd;margin-top:29px;letter-spacing:1px}
+@media(max-width:480px){.panel{border-radius:22px}.letter{padding:19px;font-size:14px}.eyebrow{letter-spacing:3px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main class="wrap">
+<section class="panel">
+  <div class="eyebrow">bir az sehr · bir az sirr · sonsuz arzular</div>
+  <div class="orbit"><div class="moon">☾</div></div>
+  <h1>Mahdis</h1>
+  <p class="sub">Bu gecə ulduzlar bir az daha parlaqdır. Çünki bu gün sənin günündür. ✨</p>
+  <div class="rule"></div>
+  <p class="sub">Sənin üçün balaca bir kainat hazırladım. İçində bir arzu, bir təbəssüm və açılmağı gözləyən sürpriz var.</p>
+  <div style="margin-top:27px"><button id="reveal">Gizli məktubu aç ✧</button></div>
+  <article class="letter" id="letter">
+    <p>Əziz Mahdis,</p>
+    <p>Yeni yaşın sənə sakit dənizlər kimi rahatlıq, ulduzlu gecələr kimi gözəllik və heç gözləmədiyin anlarda gələn xoşbəxtliklər gətirsin.</p>
+    <p>Hər zaman öz işığını qoru. Xəyallarının arxasınca getməkdən çəkinmə, çünki bəzən ən gözəl yollar xəritədə olmayan yollardır. Musiqi kimi ruhuna toxunan günlərin, ürəkdən güləcəyin anların və unudulmaz xatirələrin çox olsun.</p>
+    <p>Arzu edirəm ki, bu il sənə özünü daha yaxşı tanıdığın, bacarıqlarını kəşf etdiyin və istədiyin şeylərə bir addım da yaxınlaşdığın gözəl günlər gətirsin.</p>
+    <p>Ad günün mübarək! Qoy həyatının hər səhifəsində sənə aid gözəl bir möcüzə olsun. 💚</p>
+    <div class="sign">Səmimi arzularla ✨</div>
+  </article>
+  <div class="secret"><span>✦</span> bəzi gözəlliklər yalnız kəşf edənlərə görünür <span>✦</span></div>
+  <footer>MAHDIS ÜÇÜN HAZIRLANMIŞ KİÇİK BİR SÜRPRİZ</footer>
+</section>
+</main>
+<script>
+// Twinkling stars
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<0)s.s*=-1;ctx.globalAlpha=Math.max(.12,Math.abs(Math.sin(s.a*Math.PI)));ctx.fillStyle='#d9fff5';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+// Floating tiny lights
+setInterval(()=>{const b=document.createElement('div');b.className='bubble';b.textContent=['✧','·','✦','°'][Math.floor(Math.random()*4)];b.style.left=Math.random()*100+'vw';b.style.fontSize=(10+Math.random()*16)+'px';b.style.color=['#a8f1d9','#b8e8ff','#ffffff'][Math.floor(Math.random()*3)];b.style.animationDuration=(8+Math.random()*9)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),18000)},700);
+// Secret reveal
+document.getElementById('reveal').addEventListener('click',e=>{document.getElementById('letter').classList.add('show');e.currentTarget.textContent='Sürpriz sənin oldu 💚';e.currentTarget.disabled=true});
+</script>
+</body>
+</html>
